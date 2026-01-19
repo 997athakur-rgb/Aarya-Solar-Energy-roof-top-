@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Aarya Solar Energy Voice Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      text-align: center;
+      padding: 20px;
+      color: #fff;
+    }
+
+    .card {
+      background: #ffffff;
+      color: #333;
+      border-radius: 20px;
+      padding: 25px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .mic-btn {
+      background: linear-gradient(45deg, #ff9800, #ff5722);
+      color: #fff;
+      border: none;
+      padding: 15px 30px;
+      font-size: 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      margin: 20px 0;
+    }
+
+    .box {
+      background: #f4f4f4;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+      color: #333;
+    }
+
+    .input {
+      width: 90%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .submit-btn {
+      background: linear-gradient(45deg, #4caf50, #2e7d32);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 50px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h2>🌞 Aarya Solar Energy</h2>
+    <p>Voice Assistant</p>
+    <p>📍 Ajmer, Rajasthan</p>
+    <p>📞 7878047055 / 7878696229</p>
+
+    <button class="mic-btn" onclick="startListening()">🎤 Tap & Speak</button>
+
+    <div class="box">
+      <b>You said:</b>
+      <p id="userText">---</p>
+    </div>
+
+    <div class="box">
+      <b>Assistant:</b>
+      <p id="botText">---</p>
+    </div>
+
+    <div class="box">
+      <b>Get Free Call Back</b><br><br>
+      <input type="text" id="leadName" placeholder="Your Name" class="input"><br><br>
+      <input type="tel" id="leadPhone" placeholder="Phone Number" class="input"><br><br>
+      <button class="submit-btn" onclick="submitLead()">Submit</button>
+    </div>
+  </div>
+
+<script>
+function startListening() {
+  const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+  recognition.lang = 'en-IN';
+  recognition.start();
+
+  recognition.onresult = function(event) {
+    const text = event.results[0][0].transcript;
+    document.getElementById("userText").innerText = text;
+
+    let reply = "Namaste! Main Aarya Solar Energy ki voice assistant hoon. Main aapko solar rooftop ki poori jankari de sakti hoon.";
+
+    if (text.toLowerCase().includes("price") || text.toLowerCase().includes("rate")) {
+      reply = "Solar rooftop par government subsidy milti hai. Main aapko exact price aur subsidy bata sakti hoon.";
+    }
+
+    if (text.toLowerCase().includes("3")) {
+      reply = "3 kilowatt system normal ghar ke liye best hota hai. Isme aap AC, fridge aur lights chala sakte ho.";
+    }
+
+    if (text.toLowerCase().includes("visit")) {
+      reply = "Hum free site visit dete hain. Kya main aapka naam aur number le sakti hoon?";
+    }
+
+    document.getElementById("botText").innerText = reply;
+    speak(reply);
+  }
+}
+
+function speak(text) {
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-IN";
+  window.speechSynthesis.speak(speech);
+}
+
+function submitLead() {
+  const name = document.getElementById("leadName").value;
+  const phone = document.getElementById("leadPhone").value;
+
+  if(name === "" || phone === "") {
+    alert("Please enter name and phone number");
+    return;
+  }
+
+  const message =
+    "🌞 New Solar Lead\n\n" +
+    "Name: " + name + "\n" +
+    "Phone: " + phone + "\n" +
+    "Location: Ajmer, Rajasthan";
+
+  const whatsappNumber = "917878047055";
+  const whatsappURL = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+
+  document.getElementById("botText").innerText =
+    "Thank you " + name + "! Hamari team aapko jaldi WhatsApp par contact karegi.";
+
+  speak("Thank you " + name + "! Hamari team aapko jaldi WhatsApp par contact karegi.");
+}
+</script>
+
+</body>
+</html>
